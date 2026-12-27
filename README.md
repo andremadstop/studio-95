@@ -6,6 +6,8 @@ Ein kleines Musikstudio für den Browser, wie es in den Neunzigern im Kinderzimm
 
 *A small music studio in the browser: two decks, a 64-pad beat machine, an acid bass and a four-track recorder. Plain JavaScript and Web Audio, no build step, no dependencies. The interface is German only for now.*
 
+**[Demo im Browser ausprobieren](https://andremadstop.github.io/studio-95/)** – sie liegt bei GitHub Pages, GitHub sieht dabei wie jeder Webserver deine IP-Adresse. Deine Musik bleibt auf deinem Gerät.
+
 ## Starten
 
 ```sh
