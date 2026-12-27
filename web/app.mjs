@@ -491,6 +491,7 @@ function mikroAus() { S.ansichten.klotz.verlassen(); S.ansichten.band.verlassen(
 // Ist der letzte Start abgestürzt, lässt sich das Studio ohne das letzte Projekt öffnen.
 if (localStorage.getItem('studio95.start')) $('#einschalten').after(h('label.notstart', {}, h('input', { type: 'checkbox', id: 'leer' }), 'Letztes Mal hat das Einschalten nicht geklappt. Mit leerem Projekt starten.'))
 $('#einschalten').addEventListener('click', () => los())
+$('#einschalten').disabled = false // in der Seite gesperrt: Vor dem Laden ginge ein Tipp verloren
 if (BEAMER) alsFenster() // auch ohne Ton-Tab nie die Startseite auf der Leinwand
 if (!BEAMER) letzterStand().then((s) => {
 	if (!s || !$('#einschalten') || startet || fenster) return
