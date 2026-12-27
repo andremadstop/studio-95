@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#17121f">
+	<title>Studio 95</title>
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+	<link rel="icon" href="favicon.svg">
+	<link rel="stylesheet" href="css/studio.css">
+	<link rel="stylesheet" href="css/bass.css">
+	<link rel="stylesheet" href="css/band.css">
+	<link rel="stylesheet" href="css/fenster.css"><link rel="stylesheet" href="css/flaeche.css"><link rel="stylesheet" href="css/stufen.css"><link rel="stylesheet" href="css/eigen.css">
+	<script type="module" src="app.mjs"></script>
+</head>
+<body>
+	<header id="kopf">
+		<h1>Studio <b>95</b></h1>
+		<nav id="reiter" aria-label="Geräte"></nav>
+	</header>
+	<div id="leiste" role="toolbar" aria-label="Laufwerk und Projekt"></div>
+	<main id="studio" hidden></main>
+	<section id="auftakt">
+		<h2>Zwei Platten.<br>Sechzehn Pads.<br>Dein Sound.</h2>
+		<p>Leg deine Musik auf, bau eigene Beats und nimm deine Stimme auf. Am besten mit Kopfhörern.</p>
+		<button id="einschalten" class="taster haupt" type="button">Studio einschalten</button>
+		<p class="quelltext"><a href="https://github.com/andremadstop/studio-95">Quelltext</a> · freie Software, AGPL-3.0</p>
+	</section>
+	<!-- Reißt beim Laden das Netz ab, läuft kein Programm, das es melden könnte. Darum zeigt das allein die Stildatei, solange `data-stufe` fehlt. -->
+	<p class="neuladen">Das Studio ist noch nicht ganz da. <a href="">Bitte neu laden</a></p>
+	<div id="meldung" role="status" aria-live="polite"></div>
+	<noscript>Das Studio braucht JavaScript.</noscript>
+</body>
+</html>

@@ -1,0 +1,3 @@
+/* Nur in der Plattenkiste für eigene Dateien: Am Telefon ist neben vier Knöpfen kein Platz für Bild und Dauer. */
+[data-flaeche=schmal] .kiste .titelzeile:has(.mehr-dazu) > :is(.huelle, .dauer) { display: none }
+#auftakt .quelltext { font-size: 14px } #auftakt .quelltext a { color: inherit }

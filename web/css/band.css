@@ -1,0 +1,211 @@
+.bandansicht[hidden] { display: none; }
+
+.bandansicht {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+	align-items: start;
+	gap: 12px;
+	color: var(--schrift);
+}
+
+.bandansicht > section {
+	display: grid;
+	min-width: 0;
+	gap: 14px;
+	padding: clamp(10px, 1.4vw, 20px);
+	background: var(--mulde);
+	border-radius: 22px;
+	container-type: inline-size;
+}
+
+.bandansicht :is(header, .band-reihe, .band-regler) {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.bandansicht header {
+	justify-content: space-between;
+	padding-bottom: 10px;
+}
+
+.bandansicht h2 {
+	margin: 0;
+	font-size: 1.3rem;
+	font-weight: 800;
+}
+
+.bandansicht small {
+	display: block;
+	color: var(--leise);
+	line-height: 1.4;
+	font-size: .88rem;
+}
+
+.bandansicht label {
+	flex: 1 1 110px;
+	display: grid;
+	gap: 5px;
+	min-width: 0;
+	color: var(--leise);
+}
+
+.bandansicht select {
+	width: 100%;
+	min-width: 0;
+	padding: 0 8px;
+	font: inherit;
+}
+
+.bandansicht :is(select, .taster, .dreh) {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.bandansicht :focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 3px;
+}
+
+.bandansicht .taster:disabled:not(.an) {
+	color: var(--leise);
+	cursor: default;
+}
+
+/* Scharf heißt „bereit“, noch nicht „nimmt auf“. */
+.bandansicht .band-scharf.an { background: var(--gelb); }
+
+.bandansicht .band-rec.an {
+	background: var(--rot);
+	color: #100e0c;
+}
+
+.band-eingang {
+	display: grid;
+	grid-template-columns: 12px minmax(0, 1fr);
+	align-items: center;
+	gap: 14px;
+}
+
+.band-eingang .pegel { width: 12px; height: 100px; }
+.band-eingang small, .band-transport small { margin-top: 8px; }
+.band-regler { justify-content: space-around; }
+
+.band-ton, .band-zeit {
+	background: #0a071080;
+	border-radius: 14px;
+	font-variant-numeric: tabular-nums;
+}
+
+.band-ton {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 8px 0;
+	padding: 14px;
+	text-align: center;
+}
+
+.band-ton > div { grid-column: span 3; }
+.band-ton > :is(small, span) { grid-column: span 2; color: inherit; }
+.band-ton small:first-of-type { text-align: start; }
+.band-ton small:last-of-type { text-align: end; }
+
+.band-ton b, .band-zeit {
+	display: block;
+	font: 800 1.7rem/1.2 Archivo, sans-serif;
+}
+
+.band-ton .band-skala {
+	grid-column: 1 / -1;
+	position: relative;
+	height: 16px;
+	border-bottom: 2px solid currentColor;
+	background: repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 5%) bottom / 100% 5px no-repeat;
+}
+
+.band-skala::before, .band-skala i {
+	position: absolute;
+	left: 50%;
+	bottom: 0;
+	height: 12px;
+	width: 2px;
+	background: currentColor;
+	content: '';
+}
+
+.band-skala i {
+	height: 100%;
+	width: 5px;
+	transform: translateX(-50%);
+	background: var(--gelb);
+}
+
+.band-zeit { padding: 3px 10px; font-size: 1.3rem; }
+.band-status { color: var(--gelb); }
+.band-laufwerk, .band-einstellungen {
+	display: grid;
+	grid-template-columns: minmax(140px, 2fr) minmax(0, 3fr);
+	align-items: center;
+	gap: 14px;
+}
+
+.band-spulen, .band-welle {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	height: 100px;
+	background: #0a071080;
+	border-radius: 12px;
+}
+
+.band-einstellungen {
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+.band-spur {
+	display: grid;
+	grid-template-columns: auto minmax(64px, 1fr) repeat(5, auto);
+	align-items: center;
+	gap: 8px;
+	border-top: 1px solid var(--rand);
+	padding-top: 12px;
+}
+
+.band-kopf {
+	display: grid;
+	gap: 4px;
+	font-variant-numeric: tabular-nums;
+}
+
+.band-kopf span { color: var(--leise); }
+.band-welle { height: 52px; }
+.bandansicht .knopf { min-width: 54px; }
+.bandansicht .dreh { width: 52px; margin-inline: auto; }
+.bandansicht .dreh svg { width: 100%; }
+
+@media (min-width: 62rem) {
+	.bandansicht { grid-template-columns: minmax(310px, 1fr) minmax(0, 2.2fr); }
+}
+
+@container (max-width: 600px) {
+	.band-laufwerk { grid-template-columns: 1fr; }
+	.band-spulen { max-width: 300px; justify-self: center; }
+	.band-transport .band-reihe { justify-content: center; }
+	.band-spur { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.band-kopf { grid-column: span 1; }
+	.band-welle { grid-column: span 4; }
+}
+
+@container (max-width: 490px) {
+	.band-einstellungen { grid-template-columns: minmax(0, 1fr) auto; }
+	.band-einstellungen small { grid-column: 1 / -1; }
+	.band-spur { grid-template-columns: 1fr 1fr auto auto; }
+	.band-welle { grid-column: span 2; }
+	.band-spur > .taster { padding-inline: 5px; }
+}
+
+@container (max-width: 330px) {
+	.band-spur { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.band-spur > .taster:last-child { grid-column: 3; }
+}

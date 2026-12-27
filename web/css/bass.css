@@ -1,0 +1,173 @@
+/* Bass: Regler, Klaviatur und Notenfeld. */
+.bass {
+	--spalten: 68px repeat(16, minmax(32px, 1fr));
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: 100%;
+	padding: clamp(10px, 1.6vw, 22px);
+	font: 600 14px/1.3 Archivo, sans-serif;
+}
+.bass *, .bass *::before, .bass *::after { box-sizing: border-box }
+.bass :focus-visible { z-index: 3 }
+.bass :is(.taster, select) {
+	min-width: 44px;
+	min-height: 44px;
+	padding: 4px 12px;
+	font: inherit;
+	cursor: pointer;
+}
+.bass .gespiegelt .zeichen { transform: scaleX(-1) }
+.bass label { display: grid; gap: 4px; font-size: 13px }
+.bass-kopf, .bass-spielen, .bass-wahl, .bass-werkzeuge, .bass-blaettern, .bass-ideen, .bass-ideen > div {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.bass-kopf { padding-bottom: 8px }
+.bass-kopf strong { font: 800 22px/1 Archivo, sans-serif }
+.bass-lauf, .bass-takt {
+	padding: 6px 10px;
+	background: var(--mulde);
+	font: 600 15px/1.2 Archivo, sans-serif;
+	font-variant-numeric: tabular-nums;
+	border-radius: 10px;
+}
+.bass-lauf { margin-inline-start: auto; font-size: 14px; text-align: end; min-width: min(100%, 22ch) }
+.bass-lauf.nimmt-auf::before { content: '● '; color: var(--rot, #ff4b3a) }
+.bass-regler { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px 2px; padding: 14px 0 }
+.bass .knopf { display: grid; justify-items: center; gap: 3px }
+.bass .knopf .schild { font: 700 12px/1.3 Archivo, sans-serif; color: inherit; letter-spacing: 0 }
+.bass .dreh { display: grid; justify-items: center; width: 100%; max-width: 82px; height: auto; cursor: ns-resize; touch-action: none; user-select: none }
+.bass .dreh svg { display: block; width: clamp(48px, 6vw, 68px); height: auto; fill: none }
+.bass .dreh :is(.bahn, .bogen, .zeiger) { fill: none; stroke-width: 3; stroke: #ffffff3d }
+.bass .dreh .bogen { stroke: #3fd6c6 }
+.bass .dreh .kappe { fill: #ffffff30; stroke: #ffffff66 }
+.bass .dreh .mulde { fill: #ffffff1c; stroke: none }
+.bass .dreh .zeiger { stroke: #fff }
+.bass .dreh .wert { position: static; display: block; transform: none; opacity: 1; background: transparent; padding: 0; color: #fff; font: 600 13px/1.25 Archivo, sans-serif }
+.bass-spielen { border-block: 1px solid var(--rand); padding: 12px 0; gap: 12px 24px }
+.bass-wahl { flex: 1 1 290px; gap: 6px }
+.bass-wahl label { flex: auto }
+
+/* Sieben helle Tasten, fünf kurze dazwischen. */
+.bass-klavier {
+	display: grid;
+	grid-template-columns: repeat(14, 1fr);
+	grid-template-rows: 52px 46px;
+	flex: 1.6 1 320px;
+	background: var(--mulde);
+	border: 3px solid #0a0710;
+	border-radius: 14px;
+	touch-action: none;
+}
+.bass-klavier .taster {
+	display: flex;
+	align-items: end;
+	justify-content: center;
+	grid-row: 1 / 3;
+	grid-column: span 2;
+	padding: 4px;
+	min-width: 0;
+	color: var(--dunkel);
+	background: linear-gradient(#fff, #ded6ea);
+	border-radius: 0 0 10px 10px;
+	box-shadow: inset 0 0 0 1px #17121f40;
+	user-select: none;
+}
+.bass-klavier .taster:is(:nth-child(2), :nth-child(4), :nth-child(7), :nth-child(9), :nth-child(11)) {
+	grid-row: 1;
+	z-index: 1;
+	width: max(44px, 74%);
+	justify-self: center;
+	background: #2a2138;
+	color: white;
+	box-shadow: 0 3px 6px #0007;
+}
+.bass-klavier .taster:nth-child(1) { grid-column: 1 / span 2 }
+.bass-klavier .taster:nth-child(2) { grid-column: 2 / span 2 }
+.bass-klavier .taster:nth-child(3) { grid-column: 3 / span 2 }
+.bass-klavier .taster:nth-child(4) { grid-column: 4 / span 2 }
+.bass-klavier .taster:nth-child(5) { grid-column: 5 / span 2 }
+.bass-klavier .taster:nth-child(6) { grid-column: 7 / span 2 }
+.bass-klavier .taster:nth-child(7) { grid-column: 8 / span 2 }
+.bass-klavier .taster:nth-child(8) { grid-column: 9 / span 2 }
+.bass-klavier .taster:nth-child(9) { grid-column: 10 / span 2 }
+.bass-klavier .taster:nth-child(10) { grid-column: 11 / span 2 }
+.bass-klavier .taster:nth-child(11) { grid-column: 12 / span 2 }
+.bass-klavier .taster:nth-child(12) { grid-column: 13 / span 2 }
+.bass .bass-klavier .taster.klingt { color: #17121f; background: #3fd6c6; box-shadow: none }
+.bass .bass-klavier .taster:focus-visible { outline-offset: -4px; outline-color: #338cff; z-index: 2 }
+
+.bass-werkzeuge { padding: 12px 0; justify-content: space-between }
+.bass-wischen { display: none }
+.bass-blaettern { gap: 6px }
+.bass-takt { white-space: nowrap }
+.bass-raster {
+	position: relative;
+	isolation: isolate;
+	max-height: clamp(320px, 54vh, 880px);
+	overflow: auto;
+	scroll-padding: 98px 0 0 68px;
+	background: #0a0710;
+	border-radius: 12px;
+	user-select: none;
+	font: 600 13px/1 Archivo, sans-serif;
+}
+.bass-kopfzeilen { position: sticky; top: 0; z-index: 4; width: 100%; min-width: 580px; box-shadow: 0 2px 4px #0006 }
+.bass-zeile { display: grid; grid-template-columns: var(--spalten); min-width: 580px; background: #352b46 }
+.bass-zeile.fremd { background: #1b1426 }
+.bass-zeile.grundton { background: #2d5560 }
+.bass-zeile :is(b, span, button, .taster) {
+	display: grid;
+	place-items: center;
+	width: 100%;
+	min-width: 0;
+	min-height: 32px;
+	height: 32px;
+	padding: 0;
+	font: inherit;
+	box-shadow: none;
+	background: transparent;
+	border-radius: 0;
+	border: 0;
+	border-right: 1px solid #ffffff2b;
+	border-bottom: 1px solid #0a0710;
+	color: inherit;
+}
+.bass-zeile b { position: sticky; left: 0; z-index: 2; background: #221a30; font-size: 12px }
+.bass-zeile.fremd b { color: #d5cfdf; background: #150f1d; font-weight: normal }
+.bass-zeile.grundton b { color: #17121f; background: #3fd6c6 }
+.bass-zeile > :nth-child(4n + 2) { border-left: 2px solid #ffffff73 }
+.bass-zeile button { cursor: pointer; touch-action: pan-y pinch-zoom }
+.bass-zeile button[aria-pressed=true] { background: #3fd6c6; border-block: 4px solid #17121f; border-right-color: transparent; color: #17121f }
+.bass-zeile button.anschlag::before { content: ''; width: 5px; height: 16px; background: currentColor; justify-self: start; margin-left: 4px }
+.bass-zeile button.gezogen { background: #aef3ea }
+.bass-zeile button:focus-visible { outline: 3px solid white; outline-offset: -4px; box-shadow: inset 0 0 0 5px #17121f }
+.bass-kopfzeilen .bass-zeile { background: #221a30 }
+.bass-kopfzeilen span[aria-current] { background: #fff; color: #17121f }
+.bass-kopfzeilen .taster { font: bold 22px/1 sans-serif; touch-action: auto }
+.bass-kopfzeilen .taster:disabled { opacity: 1; color: #a79db5 }
+.bass-kopfzeilen .taster.an { background: #3fd6c6; color: #17121f; border-radius: 8px }
+.bass-kopfzeilen .taster.an::after { content: ''; position: absolute; width: 15px; border-bottom: 2px solid; margin-top: 21px }
+.bass-hilfe { font-size: 13px; margin-top: 6px }
+.bass-ideen { gap: 10px 24px; padding: 12px 0 4px }
+.bass-ideen > div { align-items: end }
+.bass-ideen .bass-wurf { background: var(--hell); color: var(--dunkel) }
+@media (hover: hover) {
+	.bass-zeile button:not(:disabled):hover { box-shadow: inset 0 0 0 2px #fff }
+}
+@media (max-width: 840px) {
+	.bass-regler { grid-template-columns: repeat(3, 1fr) }
+}
+@media (max-width: 660px) {
+	.bass-wischen { display: block }
+}
+@media (max-width: 540px) {
+	.bass-kopf { gap: 6px 12px }
+	.bass-lauf { width: 100%; text-align: start; font-size: 16px }
+	.bass-ideen > div { width: 100%; display: grid; grid-template-columns: 1fr 1fr }
+	.bass-ideen .taster { padding-inline: 5px }
+}
+/* Die Buchstaben sind Computertasten. Am Tablet hält man sie für Notennamen. */
+@media (hover: none) { .bass-klavier .taster { font-size: 0 } }

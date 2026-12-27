@@ -1,0 +1,68 @@
+/* Stufen: 1 Anfänger, 2 Fortgeschritten, 3 Profi. Was gerade wirkt (.an, .verstellt), bleibt zu sehen. */
+[data-stufe='1'] :is(.wellenfeld, .r-hot, .r-gitter, .pitchbahn, .taster.cue, .taster.vor, .kanalzug > .knopf, .kreuzplatz > .knopf, .band .farbig, .kanalzug .band .knopf, .kill:not([data-teil$=-tief])):not(.an, .verstellt, :has(.verstellt)),
+[data-stufe='1'] :is([data-teil=swing], [data-teil=tap], [data-teil=klick], [data-teil=tempo-platte], [data-teil=klotz-repeat], [data-teil=klotz-stufen], [data-teil=klotz-voll]):not(.an, .verstellt),
+[data-stufe='1'] #leiste :is(.knopf:has([data-teil=swing]):not(:has(.verstellt)), [data-teil=klick]),
+[data-stufe='1'] .klotz nav > :is([aria-label=Klang], [aria-label=Schneiden]):not(.an),
+[data-stufe='1'] :is(.nur-2, .nur-3, .tonart, .lcd, .jahr),
+[data-stufe='1'] .band-stimme:not(.mehr-regler) .feinheit:not(.band-stimme:has(.tune.an) :has(.verstellt)), body:not([data-stufe='1']) .stimmemehr,
+[data-stufe='1'] .r-loop :is([aria-label^='Loop halber'], [aria-label^='Loop 16']):not(.an, [aria-pressed=true]),
+[data-stufe='2'] :is(.r-gitter, .kreuzplatz > .knopf, .kanalzug > .knopf:has([data-teil$=-gain]), .pitchbahn [data-teil$=-bereich], [data-teil=klotz-stufen], .nur-3):not(.an, .verstellt, :has(.verstellt)),
+[data-stufe='2'][data-flaeche=gross] .wechsel { display: none !important }
+
+/* Anfänger am Pult: zwei große Platten, dazwischen Lautstärke und Bass, darunter das Überblenden über die ganze Breite. */
+[data-stufe='1'] .mixmehr { display: grid; flex: none; min-width: 56px; min-height: 52px }
+[data-stufe='1'] .mehr-regler :is(.kanalzug .band .knopf, .kill) { display: grid !important }
+[data-stufe='1'] .pult:not([data-teil=kiste], [data-teil=abend]) { gap: 8px 14px }
+body[data-stufe='1'] .pult:not([data-teil=kiste], [data-teil=abend]) .mischpult, body[data-stufe='1'][data-flaeche=gross] .mischpult { display: contents !important } [data-stufe='1'] .zuege { grid-area: m; align-self: stretch; gap: 10px } [data-stufe='1'] .kreuzplatz { grid-area: x; padding: 0 6px 4px; gap: 16px } [data-stufe='1'] .kreuzplatz .ende { display: block } body[data-stufe='1'] .kreuzplatz .fader { height: 60px } [data-stufe='1'] .kreuzplatz .griff { width: 58px; margin-left: -29px } [data-stufe='1'] .kreuzplatz .griff::after { left: 27px; right: 27px; top: 14px; bottom: 14px }
+body[data-stufe='1'] :is(.zug-a, .zug-b) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); grid-auto-rows: auto; gap: 10px; justify-items: center } body[data-stufe='1'] .kanalzug > .faderplatz { grid-area: 1 / 1; height: 100%; min-height: 0 } body[data-stufe='1'] .kanalzug > :not(.faderplatz) { grid-column: 1; justify-self: center }
+[data-stufe='1'] .mischpult:not(.mehr-regler) .kill[data-teil$=-tief] :is(.kurzwort, .zeichen) { display: block } [data-stufe='1'] .mischpult:not(.mehr-regler) .kill[data-teil$=-tief] .auswort { display: none } [data-stufe='1'] .kill[data-teil$=-tief] { min-width: 72px; min-height: 56px } [data-stufe='1'] .mehr-regler .kill[data-teil$=-tief] { min-width: 44px; min-height: 44px }
+[data-stufe='1'] .kanalzug .band:not(:has(.kill[data-teil$=-tief], .an, .verstellt)) { display: none } [data-stufe='1'] .mehr-regler .kanalzug .band:has(.kill) { display: flex !important }
+[data-stufe='1']:is([data-flaeche=quer], [data-flaeche=gross]) .pult:not([data-teil=kiste], [data-teil=abend]) { grid-template: 'a m b' minmax(0, 1fr) 'x x x' auto / minmax(0, 1fr) 190px minmax(0, 1fr) } [data-stufe='1'][data-flaeche=gross] .pult.pult { grid-template: 'a m b' minmax(0, 2fr) 'x x x' auto 'k k n' minmax(0, 1fr) / minmax(0, 1fr) 220px minmax(0, 1fr) }
+[data-stufe='1'][data-flaeche=hoch] .pult:not([data-teil=kiste], [data-teil=abend]) { grid-template: 'a b' minmax(0, 2fr) 'm m' minmax(0, 1fr) 'x x' auto / minmax(0, 1fr) minmax(0, 1fr) } [data-stufe='1'][data-flaeche=hoch] .zuege { justify-self: center; width: 260px }
+/* Start in der Mitte und groß, Gleichlauf und Loop daneben */
+[data-stufe='1'] .rille .tasten { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 12px } [data-stufe='1'] .rille :is(.los, .reihen) { display: contents } [data-stufe='1'] .rille .start { order: 2; width: 84px; height: 84px; border-radius: 50% } [data-stufe='1'] .start .zeichen { width: 44px; height: 44px } [data-stufe='1'] .rille .gleich { order: 1; justify-self: end; min-width: 76px; min-height: 60px } [data-stufe='1'] .rille .wechsel { order: 3; width: 76px; min-height: 60px; justify-self: start } [data-stufe='1'] .rille .cue { order: 5 }
+[data-stufe='1'] .rille .r-loop { order: 6; grid-column: 1 / 3 } [data-stufe='1'] .rille .samplen { order: 7 } [data-stufe='1'] .rille[data-reihe=loop] .samplen { display: grid !important } [data-stufe='1'] .rille .r-loop:has(.an) { display: grid } [data-stufe='1'] .rille:not([data-reihe=loop]) :is(.r-loop:not(:has(.an)), .samplen) { display: none !important } [data-stufe='1'] .rille .r-loop .schild { display: none }
+[data-stufe='1'] .rille header { min-height: 40px } [data-stufe='1'] .rille .lauf strong { font-size: 18px } [data-stufe='1'] .rest { margin-left: auto; font-size: 15px; font-weight: 600; color: var(--schrift) }
+/* Telefon: beide Platten nebeneinander statt drei Unterseiten */
+[data-stufe='1'][data-flaeche=schmal] .pult:not([data-teil=kiste], [data-teil=abend]) { grid-template: 'a b' minmax(0, 1fr) 'm m' auto 'x x' auto / minmax(0, 1fr) minmax(0, 1fr); gap: 8px 6px } [data-stufe='1'][data-flaeche=schmal] .pult:not([data-teil=kiste], [data-teil=abend]) > .rille { display: grid } [data-stufe='1'][data-flaeche=schmal] .pult > .rille-a { grid-area: a } [data-stufe='1'][data-flaeche=schmal] .pult > .rille-b { grid-area: b } [data-stufe='1'][data-flaeche=schmal] .zuege { justify-self: center; width: 220px }
+[data-stufe='1'][data-flaeche=schmal] .pult:is([data-teil=kiste], [data-teil=abend]) .mischpult { display: none } [data-stufe='1'][data-flaeche=schmal] .pultteile :is([data-teil^=rille], [data-teil=mischpult]) { display: none } [data-stufe='1'][data-flaeche=schmal] .pultteile [data-teil=pult] { display: grid }
+[data-stufe='1'][data-flaeche=schmal] .rille .tasten { grid-template-columns: 1fr 1fr; gap: 6px } [data-stufe='1'][data-flaeche=schmal] .rille .start { order: 0; grid-column: 1 / 3; justify-self: center; width: 72px; height: 72px } [data-stufe='1'][data-flaeche=schmal] .rille :is(.gleich, .wechsel) { justify-self: stretch; width: auto; min-width: 0; min-height: 48px } [data-stufe='1'][data-flaeche=schmal] .rille header { flex-wrap: wrap; gap: 0 8px } [data-stufe='1'][data-flaeche=schmal] .rille .zahlen { flex-basis: 100%; text-align: left } [data-stufe='1'][data-flaeche=schmal] .rille .r-loop { grid-column: 1 / 3 } [data-stufe='1'][data-flaeche=schmal] .rille .samplen { grid-column: 1 / 3 }
+body:is([data-flaeche=quer], [data-flaeche=hoch], [data-flaeche=schmal])[data-stufe='1'] .pult:is([data-teil=kiste], [data-teil=abend]) .mischpult { display: none }
+
+/* Reicht die Höhe nicht für alles, gehen am Telefon zuerst die Lautstärken: Überblenden kann man auch ohne sie. */
+[data-stufe='1'][data-flaeche=schmal] .zuege { height: 170px } [data-stufe='1'][data-flaeche=schmal].knapp .pult .zuege, [data-stufe='1'][data-flaeche=schmal].mit-schule .pult .zuege, [data-stufe='1'][data-flaeche=schmal] .pult:has([data-reihe=loop]) .zuege { display: none } [data-stufe='1'][data-flaeche=schmal].knapp .rille > .uebersicht { display: none } [data-stufe='1'][data-flaeche=schmal].knapp .rille { gap: 4px }
+[data-stufe='1'][data-flaeche=schmal] .pult.pult:has(.mehr-regler):not([data-teil=kiste], [data-teil=abend]) { grid-template: 'm' minmax(0, 1fr) 'x' auto / minmax(0, 1fr) } [data-stufe='1'][data-flaeche=schmal] .pult.pult:has(.mehr-regler):not([data-teil=kiste], [data-teil=abend]) > .rille { display: none } body[data-stufe='1'][data-flaeche=schmal] .pult.pult .mehr-regler .zuege { display: grid; height: auto; width: 100% }
+[data-stufe='1'][data-flaeche=schmal] .bankzeile .luft { display: none }
+[data-stufe='1'][data-flaeche=hoch] .pult:has(.mehr-regler):not([data-teil=kiste], [data-teil=abend]) { grid-template-rows: minmax(0, 1.5fr) minmax(0, 1fr) auto }
+/* Wenig Höhe: Die Knöpfe stehen neben der Platte statt darunter. */
+[data-stufe='1'][data-flaeche=quer].flach .rille { grid-template: 'kopf kopf' auto 'ueber ueber' auto 'mitte tasten' minmax(0, 1fr) / minmax(0, 1fr) 168px } [data-stufe='1'][data-flaeche=quer].flach .rille .tasten { grid-template-columns: 1fr 1fr; align-content: center; gap: 6px } [data-stufe='1'][data-flaeche=quer].flach .rille .start { order: 0; grid-column: 1 / 3; justify-self: center; width: 76px; height: 76px; max-height: none } [data-stufe='1'][data-flaeche=quer].flach .rille :is(.gleich, .wechsel) { justify-self: stretch; width: auto; min-width: 0; min-height: 48px } [data-stufe='1'][data-flaeche=quer].flach .rille :is(.r-loop, .samplen) { grid-column: 1 / 3 } [data-stufe='1'].flach .kreuzplatz .fader { height: 52px !important }
+[data-stufe='1'][data-flaeche=quer] .band-stimme:not(.mehr-regler) { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; align-items: center } .stimmemehr { margin-left: auto }
+
+/* Anfänger bei Stimme: ein großes Mikrofon */
+[data-stufe='1'] .mikrotaste { width: min(30vh, 200px); height: min(30vh, 200px); border-radius: 50% } [data-stufe='1'] .mikrotaste .zeichen { width: 45%; height: auto; min-width: 60px } [data-stufe='1'] .mikrotaste .wort { font-size: 15px }
+
+.stufenwahl { display: grid; gap: 8px; margin: 0 0 26px } .stufenwahl .hinweis { margin: 0 !important; font-size: 15px !important; min-height: 1.45em }
+.stufenknoepfe { display: flex; max-width: 460px } .stufenknoepfe button { flex: 1; min-height: 48px; padding: 0 10px; } 
+.stufenknoepfe button:first-child { border-radius: 14px 0 0 14px } .stufenknoepfe button:last-child { border-radius: 0 14px 14px 0 } .stufenknoepfe button:nth-child(2) { border-radius: 0 }
+
+/* Helfer */
+dialog.fenster .zu { min-width: 44px }
+.helferknopf { color: var(--schrift); gap: 4px }
+.helferknopf b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; color: #17121f; font-size: 16px }
+[data-flaeche=schmal] .helferknopf span { display: none }
+.helfer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px } .helfer input { width: 100%; min-height: 48px; padding: 0 12px; font-size: 17px }
+.helferkarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px } .helferkarte { min-height: 56px; padding: 8px 14px; text-align: left; font-weight: 600; line-height: 1.25 }
+.helferwahl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px } .helferreihe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px } .helferreihe .schild { min-width: 62px } .helferreihe .taster { min-height: 44px }
+.helferliste { list-style: none; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px } .helferliste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--rand) } .helferliste li > div { flex: 1; min-width: 0 } .helferliste .taster { min-height: 44px }
+.helferliste :is(strong, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .helferliste span { font-size: 13px; color: var(--leise) }
+.helferring { position: fixed; z-index: 60; pointer-events: none; border: 4px solid #fff; border-radius: 16px; box-shadow: 0 0 0 3px #17121f }
+.zettel { position: fixed; z-index: 61; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(480px, 100vw - 24px); padding: 12px 16px; display: grid; gap: 8px; background: #fff; color: #17121f; border-radius: 18px; box-shadow: 0 8px 30px #000a } .zettel.oben { bottom: auto; top: 12px }
+.zettel p { font-size: 17px; line-height: 1.35 } .zettel small { font-weight: 600 } .zettel .zeile { justify-content: flex-end } .zettel .taster { min-height: 44px } .zettel .taster { background: #e4dcee; color: #17121f; box-shadow: none } .zettel .taster.haupt { background: #17121f; color: #fff } .fragt * { cursor: help !important }
+@media (prefers-reduced-motion: no-preference) { .helferring { animation: helferring 1.2s ease-in-out infinite alternate } @keyframes helferring { to { border-color: var(--gelb) } } }
+/* Hochkant mit allen Reglern: Die Lautstärke steht neben den Drehreglern und behält ihre ganze Bahn. */
+body[data-stufe='1'][data-flaeche=hoch] .pult.pult .mehr-regler .zuege { width: min(100%, 520px); gap: 28px }
+body[data-stufe='1'][data-flaeche=hoch] .mehr-regler .zug-a { grid-template: none / minmax(0, 1fr) 64px } body[data-stufe='1'][data-flaeche=hoch] .mehr-regler .zug-b { grid-template: none / 64px minmax(0, 1fr) } body[data-stufe='1'][data-flaeche=hoch] .mehr-regler .kanalzug > .faderplatz { grid-row: 1 / span 6; grid-column: 2 } body[data-stufe='1'][data-flaeche=hoch] .mehr-regler .zug-b > .faderplatz { grid-column: 1 } body[data-stufe='1'][data-flaeche=hoch] .mehr-regler .zug-b > :not(.faderplatz) { grid-column: 2 }
+/* Band: Anfänger brauchen Aufnehmen und Lautstärke, der Rest kommt mit der nächsten Stufe. */
+[data-stufe='1'] .bandansicht .knopf:is(:has([data-teil$=pan]), :has([data-teil=band-fein])):not(:has(.verstellt)), [data-stufe='1'] .band-einstellungen small { display: none }
+/* Wirkt im Mischer etwas, das gerade nicht zu sehen ist, zeigt es der Knopf „Mehr“. */
+[data-stufe='1']:is([data-flaeche=schmal].knapp, [data-flaeche=schmal].mit-schule, [data-flaeche=schmal]:has(.rille[data-reihe=loop])) .mischpult:not(.mehr-regler):has(.zuege :is(.an, .verstellt)) .mixmehr { outline: 3px solid var(--gelb); outline-offset: 2px }
